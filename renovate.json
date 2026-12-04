@@ -1,9 +1,10 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
-	"extends": ["config:recommended"],
+	"extends": ["config:recommended", "group:allNonMajor"],
 	"mode": "full",
 	"semanticCommits": "enabled",
-	"schedule": ["before 6am on monday"],
+	"timezone": "Asia/Karachi",
+	"schedule": ["* 9-16 * * 1"],
 	"pre-commit": { "enabled": true },
 	"customManagers": [
 		{
@@ -31,7 +32,9 @@
 			"groupName": "Frappe images"
 		},
 		{
+			"description": "Small Actions bumps join the other small updates; majors come together",
 			"matchManagers": ["github-actions"],
+			"matchUpdateTypes": ["major"],
 			"groupName": "GitHub Actions"
 		}
 	]
